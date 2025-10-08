@@ -13,17 +13,11 @@ export default function Hex2Rgb() {
   const [value, setValue] = useState<string>('#');
 
   const { bg, output } = useMemo(() => {
-    const full = value.length === 7;           
+    const full = value.length === 7;
     const valid = HEX_FULL_RE.test(value);
 
-    if (!full) {
-      return { bg: '#2f2f2f', output: '' };
-    }
-
-    if (valid) {
-      return { bg: value, output: hexToRgb(value) };
-    }
-
+    if (!full) return { bg: '#2f2f2f', output: '' };
+    if (valid)  return { bg: value, output: hexToRgb(value) };
     return { bg: '#e74c3c', output: 'Ошибка!' };
   }, [value]);
 
@@ -36,7 +30,7 @@ export default function Hex2Rgb() {
             value={value}
             onChange={(e) => setValue(e.target.value)}
             placeholder="#RRGGBB"
-            maxLength={7}           
+            maxLength={7}
           />
         </form>
         <div className="result">{output}</div>
